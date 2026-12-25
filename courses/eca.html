@@ -1,1 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Electronic Circuit Analysis course resources, syllabus, question bank and unit-wise learning materials from Nagaraju Neela.">
+  <title>Electronic Circuit Analysis | Nagaraju Neela</title>
+  <!-- Standalone stylesheet: this page does not require changes to the faculty website CSS. -->
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142c3b; --navy: #112b3c; --teal: #075e5c;
+      --muted: #435767; --line: #c9d7db; --tint: #edf4f4;
+      --paper: #fff; --focus: #b45309;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink);
+      font: 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    h1,h2,h3,p { margin: 0; }
+    h1,h2,h3 { line-height: 1.2; }
+    h1,h2 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.9rem); font-weight: 600; }
+    h2 { font-size: clamp(1.85rem, 3.5vw, 2.6rem); }
+    h3 { font-size: 1.35rem; }
+    a[href] { color: var(--teal); text-underline-offset: .22em; }
+    a[href]:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 3px; }
+    a[href]:hover { text-decoration-thickness: 2px; }
+    .container { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+    .skip-link { position: absolute; top: -7rem; left: 1rem; padding: .8rem 1rem; background: #fff; z-index: 3; }
+    .skip-link:focus { top: 1rem; }
+    .header { border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem 1.5rem; padding-block: 1rem; }
+    .brand { font-weight: 750; text-decoration: none; color: var(--navy); }
+    .main-nav, .unit-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: 0; margin: 0; }
+    .main-nav a { display: inline-block; padding: .3rem 0; font-weight: 600; color: var(--ink); text-decoration: none; }
+    .main-nav a:hover { text-decoration: underline; }
+    .hero { background: var(--navy); border-bottom: 6px solid #327f7b; color: #fff; padding: clamp(2.75rem, 7vw, 5rem) 0; }
+    .hero .eyebrow { color: #b9e0dc; text-transform: uppercase; letter-spacing: .13em; font-size: .86rem; font-weight: 700; margin-bottom: .75rem; }
+    .hero .faculty { margin-top: 1.2rem; font-weight: 650; font-size: 1.15rem; }
+    .hero .affiliation { color: #dcebed; margin-top: .35rem; }
+    .hero .hero-description { margin-top: 1.25rem; color: #ecf4f4; max-width: 65ch; }
+    .hero .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .hero .hero-actions a { text-decoration: none; padding: .7rem 1rem; font-weight: 700; border: 1px solid #b9e0dc; border-radius: .35rem; color: white; }
+    .hero .hero-actions a:first-child { color: #123e40; background: #d4eeeb; }
+    .hero a[href]:focus-visible { outline-color: #fdbb65; }
+    .section { padding-block: clamp(2.8rem, 5vw, 4rem); }
+    .section-tint { background: var(--tint); border-block: 1px solid var(--line); }
+    .section-heading { margin-bottom: 1.5rem; }
+    .section-heading h2::before { content: ""; display: block; width: 2.5rem; height: .24rem; background: var(--teal); margin-bottom: .6rem; }
+    .section-heading p { color: var(--muted); margin-top: .6rem; max-width: 72ch; }
+    .resource-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; list-style: none; margin: 0; padding: 0; }
+    .resource-grid li { display: flex; min-width: 0; }
+    .resource-card { display: flex; flex-direction: column; gap: .4rem; width: 100%; padding: 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: .45rem; background: #fff; text-decoration: none; overflow-wrap: anywhere; }
+    .resource-title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
+    .resource-description { color: var(--muted); font-size: .94rem; line-height: 1.5; }
+    .resource-pending, .resource-ready { font-size: .84rem; margin-top: auto; padding-top: .6rem; font-weight: 600; }
+    .resource-pending { color: #596b76; }
+    .resource-ready { color: var(--teal); text-decoration: underline; text-underline-offset: .2em; }
+    .resource-card:not([href]) .resource-ready, .resource-card[href] .resource-pending { display: none; }
+    .resource-card[href]:hover { border-color: var(--teal); background: #f6fbfa; }
+    .resource-card[href]:hover .resource-title { text-decoration: underline; }
+    .resource-card[href] .resource-title { color: var(--teal); }
+    .unit-nav { gap: .5rem; padding: .25rem 0 1rem; }
+    .unit-nav a { background: #fff; border: 1px solid var(--line); border-radius: .35rem; display: inline-block; min-width: 5.5rem; text-align: center; padding: .5rem .9rem; text-decoration: none; font-weight: 650; }
+    .unit-nav a:hover { background: #d4eeeb; }
+    .unit { border-top: 1px solid var(--line); margin-top: 1.1rem; padding-top: 1.7rem; padding-bottom: .65rem; }
+    .unit-heading { border-left: 4px solid var(--teal); padding-left: .85rem; margin-bottom: 1.1rem; }
+    .notice { padding: .8rem 1rem; border-left: 3px solid var(--teal); background: #edf4f4; color: var(--muted); margin-bottom: 1.4rem; font-size: .95rem; }
+    .footer { background: var(--navy); color: #ecf4f4; padding-block: 1.4rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer a[href] { color: #c4e8e3; }
+    .footer a[href]:focus-visible { outline-color: #fdbb65; }
+    @media (max-width: 820px) { .resource-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 2rem); }
+      .header-inner { align-items: flex-start; flex-direction: column; }
+      .resource-grid { grid-template-columns: minmax(0,1fr); }
+      .hero .hero-actions { flex-direction: column; align-items: stretch; text-align: center; }
+      .unit-nav a { min-width: 4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to course resources</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html#teaching">Nagaraju Neela · Faculty profile</a>
+      <nav aria-label="Course navigation">
+        <ul class="main-nav">
+          <li><a href="#course-resources">Course Resources</a></li>
+          <li><a href="#units">Unit-wise Resources</a></li>
+          <li><a href="#question-bank">Question Bank</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="course-title">
+      <div class="container">
+        <p class="eyebrow">Course resources</p>
+        <h1 id="course-title">Electronic Circuit Analysis</h1>
+        <p class="faculty">Nagaraju Neela · Assistant Professor</p>
+        <p class="affiliation">Dhanekula Institute of Engineering &amp; Technology, Vijayawada</p>
+        <p class="hero-description">Find the course syllabus, question bank, lecture notes, presentations and supplementary learning materials organised by unit.</p>
+        <div class="hero-actions">
+          <a href="#course-resources">Course information</a>
+          <a href="#units">Explore learning resources</a>
+        </div>
+      </div>
+    </section>
 
+    <!-- RESOURCE EDITING GUIDE
+         Each resource starts without an href so that it is intentionally not clickable.
+         To activate it, add href="PASTE_ACTUAL_PUBLIC_BLOGSPOT_URL_HERE" to its opening <a>.
+         Example:
+         <a class="resource-card" id="syllabus" href="https://example.blogspot.com/p/eca-syllabus.html"
+            target="_blank" rel="noopener noreferrer">
+         The example URL is illustrative only. Use your real URL. The pending label will
+         automatically be replaced with the Open resource label. No CSS or JS edits needed.
+         You can also use direct public PDF links. Verify student viewing permissions.
+    -->
+    <section class="section container" id="course-resources" aria-labelledby="resources-title">
+      <div class="section-heading">
+        <h2 id="resources-title">Course Resources</h2>
+      </div>
+      <p class="notice">Resources marked “Link pending” are not yet linked.</p>
+      <ul class="resource-grid">
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for syllabus. -->
+              <a class="resource-card" id="syllabus" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Course Syllabus</span>
+                <span class="resource-description">Official syllabus and unit-wise topics</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for outcomes. -->
+              <a class="resource-card" id="outcomes" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Course Outcomes</span>
+                <span class="resource-description">Course objectives and expected learning outcomes</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for question-bank. -->
+              <a class="resource-card" id="question-bank" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Question Bank</span>
+                <span class="resource-description">Unit-wise practice and examination questions</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for previous-papers. -->
+              <a class="resource-card" id="previous-papers" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Previous Question Papers</span>
+                <span class="resource-description">Previous university examination papers</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for tutorial-plan. -->
+              <a class="resource-card" id="tutorial-plan" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Tutorial Plan</span>
+                <span class="resource-description">Tutorial schedule and problem-solving activities</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for wit-wil. -->
+              <a class="resource-card" id="wit-wil" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">WIT–WIL Resources</span>
+                <span class="resource-description">Learning activities and supporting materials</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+      </ul>
+    </section>
+    <section class="section section-tint" id="units" aria-labelledby="units-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="units-title">Unit-wise Learning Resources</h2>
+        </div>
+        <nav aria-label="Jump to unit">
+          <ul class="unit-nav">
+            <li><a href="#unit-1">Unit I</a></li>
+            <li><a href="#unit-2">Unit II</a></li>
+            <li><a href="#unit-3">Unit III</a></li>
+            <li><a href="#unit-4">Unit IV</a></li>
+            <li><a href="#unit-5">Unit V</a></li>
+
+          </ul>
+        </nav>
+      <section class="unit" id="unit-1" aria-labelledby="unit-1-title">
+        <div class="unit-heading">
+          <!-- Add the official unit title after the Roman numeral when confirmed. -->
+          <h3 id="unit-1-title">Unit – I</h3>
+        </div>
+        <ul class="resource-grid">
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit1-notes. -->
+              <a class="resource-card" id="unit1-notes" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture Notes</span>
+                <span class="resource-description">Detailed concepts and derivations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit1-slides. -->
+              <a class="resource-card" id="unit1-slides" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture PPTs</span>
+                <span class="resource-description">Classroom presentation slides</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit1-material. -->
+              <a class="resource-card" id="unit1-material" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Study Material</span>
+                <span class="resource-description">Supplementary reading and worked examples</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit1-tutorial. -->
+              <a class="resource-card" id="unit1-tutorial" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Tutorial Problems</span>
+                <span class="resource-description">Circuit-analysis practice and solutions</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit1-questions. -->
+              <a class="resource-card" id="unit1-questions" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Important Questions</span>
+                <span class="resource-description">Revision and examination preparation</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit1-videos. -->
+              <a class="resource-card" id="unit1-videos" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Video Lectures</span>
+                <span class="resource-description">Recorded explanations and demonstrations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+        </ul>
+      </section>
+      <section class="unit" id="unit-2" aria-labelledby="unit-2-title">
+        <div class="unit-heading">
+          <!-- Add the official unit title after the Roman numeral when confirmed. -->
+          <h3 id="unit-2-title">Unit – II</h3>
+        </div>
+        <ul class="resource-grid">
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit2-notes. -->
+              <a class="resource-card" id="unit2-notes" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture Notes</span>
+                <span class="resource-description">Detailed concepts and derivations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit2-slides. -->
+              <a class="resource-card" id="unit2-slides" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture PPTs</span>
+                <span class="resource-description">Classroom presentation slides</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit2-material. -->
+              <a class="resource-card" id="unit2-material" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Study Material</span>
+                <span class="resource-description">Supplementary reading and worked examples</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit2-tutorial. -->
+              <a class="resource-card" id="unit2-tutorial" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Tutorial Problems</span>
+                <span class="resource-description">Circuit-analysis practice and solutions</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit2-questions. -->
+              <a class="resource-card" id="unit2-questions" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Important Questions</span>
+                <span class="resource-description">Revision and examination preparation</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit2-videos. -->
+              <a class="resource-card" id="unit2-videos" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Video Lectures</span>
+                <span class="resource-description">Recorded explanations and demonstrations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+        </ul>
+      </section>
+      <section class="unit" id="unit-3" aria-labelledby="unit-3-title">
+        <div class="unit-heading">
+          <!-- Add the official unit title after the Roman numeral when confirmed. -->
+          <h3 id="unit-3-title">Unit – III</h3>
+        </div>
+        <ul class="resource-grid">
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit3-notes. -->
+              <a class="resource-card" id="unit3-notes" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture Notes</span>
+                <span class="resource-description">Detailed concepts and derivations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit3-slides. -->
+              <a class="resource-card" id="unit3-slides" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture PPTs</span>
+                <span class="resource-description">Classroom presentation slides</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit3-material. -->
+              <a class="resource-card" id="unit3-material" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Study Material</span>
+                <span class="resource-description">Supplementary reading and worked examples</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit3-tutorial. -->
+              <a class="resource-card" id="unit3-tutorial" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Tutorial Problems</span>
+                <span class="resource-description">Circuit-analysis practice and solutions</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit3-questions. -->
+              <a class="resource-card" id="unit3-questions" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Important Questions</span>
+                <span class="resource-description">Revision and examination preparation</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit3-videos. -->
+              <a class="resource-card" id="unit3-videos" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Video Lectures</span>
+                <span class="resource-description">Recorded explanations and demonstrations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+        </ul>
+      </section>
+      <section class="unit" id="unit-4" aria-labelledby="unit-4-title">
+        <div class="unit-heading">
+          <!-- Add the official unit title after the Roman numeral when confirmed. -->
+          <h3 id="unit-4-title">Unit – IV</h3>
+        </div>
+        <ul class="resource-grid">
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit4-notes. -->
+              <a class="resource-card" id="unit4-notes" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture Notes</span>
+                <span class="resource-description">Detailed concepts and derivations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit4-slides. -->
+              <a class="resource-card" id="unit4-slides" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture PPTs</span>
+                <span class="resource-description">Classroom presentation slides</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit4-material. -->
+              <a class="resource-card" id="unit4-material" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Study Material</span>
+                <span class="resource-description">Supplementary reading and worked examples</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit4-tutorial. -->
+              <a class="resource-card" id="unit4-tutorial" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Tutorial Problems</span>
+                <span class="resource-description">Circuit-analysis practice and solutions</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit4-questions. -->
+              <a class="resource-card" id="unit4-questions" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Important Questions</span>
+                <span class="resource-description">Revision and examination preparation</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit4-videos. -->
+              <a class="resource-card" id="unit4-videos" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Video Lectures</span>
+                <span class="resource-description">Recorded explanations and demonstrations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+        </ul>
+      </section>
+      <section class="unit" id="unit-5" aria-labelledby="unit-5-title">
+        <div class="unit-heading">
+          <!-- Add the official unit title after the Roman numeral when confirmed. -->
+          <h3 id="unit-5-title">Unit – V</h3>
+        </div>
+        <ul class="resource-grid">
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit5-notes. -->
+              <a class="resource-card" id="unit5-notes" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture Notes</span>
+                <span class="resource-description">Detailed concepts and derivations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit5-slides. -->
+              <a class="resource-card" id="unit5-slides" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Lecture PPTs</span>
+                <span class="resource-description">Classroom presentation slides</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit5-material. -->
+              <a class="resource-card" id="unit5-material" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Study Material</span>
+                <span class="resource-description">Supplementary reading and worked examples</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit5-tutorial. -->
+              <a class="resource-card" id="unit5-tutorial" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Tutorial Problems</span>
+                <span class="resource-description">Circuit-analysis practice and solutions</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit5-questions. -->
+              <a class="resource-card" id="unit5-questions" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Important Questions</span>
+                <span class="resource-description">Revision and examination preparation</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for unit5-videos. -->
+              <a class="resource-card" id="unit5-videos" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Video Lectures</span>
+                <span class="resource-description">Recorded explanations and demonstrations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+        </ul>
+      </section>
+      </div>
+    </section>
+    <section class="section container" id="additional" aria-labelledby="additional-title">
+      <div class="section-heading">
+        <h2 id="additional-title">Additional Learning Resources</h2>
+      </div>
+      <ul class="resource-grid">
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for references. -->
+              <a class="resource-card" id="references" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Reference Materials</span>
+                <span class="resource-description">Supplementary books and learning resources</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for simulation. -->
+              <a class="resource-card" id="simulation" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Circuit Simulation</span>
+                <span class="resource-description">Simulation exercises, models and demonstrations</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+            <li>
+              <!-- Add href="https://your-blogspot-post-url" to the link for assignments. -->
+              <a class="resource-card" id="assignments" target="_blank" rel="noopener noreferrer">
+                <span class="resource-title">Assignments</span>
+                <span class="resource-description">Practice tasks and assignment questions</span>
+                <span class="resource-pending">Link pending</span>
+                <span class="resource-ready">Open resource (new tab)</span>
+              </a>
+            </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Electronic Circuit Analysis · Nagaraju Neela</p>
+      <a href="../index.html#teaching">Return to faculty profile</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
